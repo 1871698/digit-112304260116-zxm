@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手写数字识别</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Digit Recognizer</p>
+      <h1>手写数字识别网页</h1>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-header">
+          <h2>输入方式</h2>
+          <p>你可以直接在画板里写数字，也可以上传一张数字图片进行识别。</p>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="输入模式切换">
+          <button id="draw-mode-btn" class="mode-btn is-active" type="button">手写画板</button>
+          <button id="upload-mode-btn" class="mode-btn" type="button">上传图片</button>
+        </div>
+
+        <div id="draw-mode-panel" class="mode-panel is-active">
+          <div class="canvas-shell">
+            <canvas id="draw-canvas" width="560" height="560" aria-label="手写数字画板"></canvas>
+            <div class="canvas-guide" aria-hidden="true"></div>
+          </div>
+          <div class="controls">
+            <label class="control">
+              <span>笔刷粗细</span>
+              <input id="brush-size" type="range" min="6" max="22" value="14" />
+            </label>
+            <button id="predict-btn" class="primary-btn" type="button">开始识别</button>
+            <button id="debug-btn" class="ghost-btn" type="button">查看预处理</button>
+            <button id="clear-btn" class="ghost-btn" type="button">清空当前输入</button>
+          </div>
+        </div>
+
+        <div id="upload-mode-panel" class="mode-panel">
+          <div class="upload-box" id="upload-box">
+            <input id="image-upload" type="file" accept="image/png,image/jpeg,image/jpg,image/webp" />
+            <div class="upload-box-inner">
+              <p class="upload-title">点击或拖拽上传数字图片</p>
+              <p class="upload-tip">推荐上传白底黑字或黑底白字的单个数字图片</p>
+            </div>
+            <img id="upload-preview" class="upload-preview" alt="上传预览" />
+          </div>
+          <div class="controls">
+            <button id="predict-upload-btn" class="primary-btn" type="button">识别上传图片</button>
+            <button id="debug-upload-btn" class="ghost-btn" type="button">查看预处理</button>
+            <button id="clear-upload-btn" class="ghost-btn" type="button">清空上传图片</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-header">
+          <h2>识别结果</h2>
+          <p id="status-text">等待输入</p>
+        </div>
+        <div class="prediction-card">
+          <div class="prediction-value" id="prediction-value">?</div>
+          <div class="prediction-meta">
+            <p>预测数字</p>
+            <strong id="confidence-value">置信度 --</strong>
+          </div>
+        </div>
+        <div class="probability-list" id="probability-list"></div>
+
+        <section class="debug-section">
+          <div class="debug-header">
+            <h3>预处理预览</h3>
+            <p>这里展示送进模型前的候选 28x28 图像，用来定位网页识别不准的原因。</p>
+          </div>
+          <div id="debug-gallery" class="debug-gallery"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

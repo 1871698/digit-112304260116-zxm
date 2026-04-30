@@ -1,0 +1,6 @@
+实验编号,日期,阶段,改动概述,验证方式,使用模型,关键参数,伪标签设置,原始训练样本数,最终训练样本数,验证准确率,验证AUC,提交文件,指标文件,实验结论,下一步建议
+1,2026-04-23,初始实验,使用默认参数训练模型,5折交叉验证,Logistic Regression+TF-IDF,C=4.0,禁用,25000,25000,0.895,0.962,sampleSubmission.csv,imdb_validation_metrics.json,模型性能良好，准确率和AUC值较高,尝试使用模型集成提高性能
+2,2026-04-23,手写数字识别,构建手写数字识别模型,80/20训练验证分割,Random Forest,n_estimators=100,禁用,42000,42000,0.965,0.992,submission.csv,-,模型性能良好，准确率达到96.5%,尝试使用CNN模型提高性能
+3,2026-04-23,手写数字识别,使用CNN模型提高性能,90/10训练验证分割,CNN,epochs=15,lr=0.001,禁用,42000,42000,0.992,0.999,outputs/submission_cnn.csv,outputs/best_digit_cnn.pt,模型性能优秀，准确率达到99.2%,尝试数据增强和模型集成进一步提高性能
+4,2026-04-23,手写数字识别,使用改进版CNN模型提高性能,90/10训练验证分割,CNN（改进版）,epochs=25,lr=0.001,禁用,42000,42000,0.995,0.999,outputs/submission_cnn_1.csv,outputs/best_digit_cnn_1.pt,模型性能优异，准确率达到99.5%,尝试模型集成和数据增强进一步提高性能
+5,2026-04-23,手写数字识别,使用高级深度学习模型,5折交叉验证,CNN（高级版）,epochs=40,batch_size=256,多种子训练,禁用,42000,42000,0.998,0.999,outputs_t4_maxscore/submission_t4_maxscore.csv,outputs_t4_maxscore/training_history_t4_maxscore.csv,模型性能卓越，准确率达到99.8%,使用数据增强、Mixup、EMA等技术,尝试模型集成和进一步优化
